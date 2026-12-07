@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Ruruu 💗</title>
+<style>
+  :root { --pink:#ff8fb1; --deep:#d94f82; --cream:#fff8f2; --ink:#754052; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; font-family:"Trebuchet MS",system-ui,sans-serif; color:var(--ink);
+    background:linear-gradient(-45deg,#ffd6e7,#ffe8f2,#e8d9ff,#ffd1df,#fff0f6);
+    background-size:500% 500%; animation: dreamyBackground 16s ease infinite; overflow-x:hidden; }
+  body::before { content:""; position:fixed; inset:-35%; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(circle at 20% 25%,#ffffffaa 0 2px,transparent 3px),
+      radial-gradient(circle at 75% 65%,#ff8fb155 0 3px,transparent 4px),
+      radial-gradient(circle at 45% 80%,#b99aff66 0 2px,transparent 3px);
+    background-size:110px 110px,150px 150px,190px 190px;
+    animation: sparkleDrift 24s linear infinite; }
+  @keyframes dreamyBackground {
+    0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%}
+  }
+  @keyframes sparkleDrift { from{transform:translate3d(0,0,0) rotate(0)} to{transform:translate3d(5%, -4%,0) rotate(8deg)} }
+  button { border:0; border-radius:999px; padding:13px 27px; background:var(--deep); color:white;
+    font-size:1rem; font-weight:800; cursor:pointer; box-shadow:0 7px 0 #b83e6d; transition:transform .15s; }
+  button:hover { transform:translateY(-2px); }
+  button:active { transform:translateY(3px); box-shadow:0 3px 0 #b83e6d; }
+  .neon-next { position:relative; isolation:isolate; color:#fff; background:linear-gradient(110deg,#ff4f9a,#a855f7,#4cc9f0);
+    background-size:220% 220%; border:1px solid #ffffffaa; box-shadow:0 0 8px #ff4f9a,0 0 20px #d946ef,0 0 38px #8b5cf6,0 6px 0 #9140a8;
+    text-shadow:0 0 7px #fff; animation:neonPulse 2.2s ease-in-out infinite, neonFlow 5s ease infinite; }
+  .neon-next:hover { box-shadow:0 0 12px #fff,0 0 28px #ff4f9a,0 0 48px #8b5cf6; }
+  @keyframes neonPulse { 0%,100%{filter:brightness(1); box-shadow:0 0 8px #ff4f9a,0 0 20px #d946ef,0 0 38px #8b5cf6,0 6px 0 #9140a8}
+    50%{filter:brightness(1.22); box-shadow:0 0 14px #fff,0 0 30px #ff4f9a,0 0 52px #8b5cf6,0 6px 0 #9140a8} }
+  @keyframes neonFlow { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+  .page { min-height:100vh; display:none; align-items:center; justify-content:center; flex-direction:column;
+    text-align:center; padding:30px 18px; position:relative; }
+  .page.active { display:flex; animation:fade .55s ease both; }
+  @keyframes fade { from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none} }
+  h1 { font-size:clamp(2rem,7vw,4.4rem); line-height:1.12; margin:0 0 16px; color:#d94f82; }
+  h2 { font-size:clamp(1.5rem,5vw,2.5rem); color:#d94f82; }
+  p { font-size:clamp(1.05rem,3vw,1.35rem); line-height:1.6; }
+  .subtitle { margin:0 0 30px; }
+  .tiny { font-size:.95rem; opacity:.8; }
+  .run-zone { width:min(92vw,560px); height:230px; position:relative; margin:12px auto; border:2px dashed #f3a4bf;
+    border-radius:24px; background:#fff8fb; display:grid; place-items:center; overflow:hidden; }
+  #runBtn { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); white-space:nowrap; }
+  .cake-wrap { width:min(92vw,570px); min-height:270px; display:grid; place-items:center; position:relative; margin:10px auto 18px; }
+  #cakeImage { width:min(100%,510px); max-height:350px; object-fit:contain; filter:drop-shadow(0 12px 12px #9b536333); }
+  .cake-placeholder { width:min(100%,510px); height:250px; border:3px dashed #e9a2b9; border-radius:24px; display:grid; place-items:center;
+    background:#fff7fa; padding:22px; color:#b65b7e; }
+  .candles { display:flex; flex-wrap:wrap; justify-content:center; gap:9px; max-width:550px; margin:15px auto; }
+  .candle { width:23px; height:75px; border-radius:5px 5px 3px 3px; position:relative; cursor:grab; touch-action:none;
+    background:repeating-linear-gradient(135deg,#fff 0 7px,#ff8fb1 7px 14px); border:1px solid #e889a9; }
+  .candle.placed { position:absolute; z-index:6; margin:0; box-shadow:0 3px 8px #9c4b6b44; cursor:default; }
+  .candle.dragging { position:fixed; z-index:100; pointer-events:none; transform:scale(1.08); box-shadow:0 8px 18px #9c4b6b55; }
+  .flame { position:absolute; width:13px; height:20px; top:-20px; left:4px; border-radius:50% 50% 45% 45%;
+    background:radial-gradient(ellipse at 50% 70%,#fff7a8 0 22%,#ffb52e 48%,#ff7138 75%); animation:flicker .5s infinite alternate; }
+  @keyframes flicker { to{transform:rotate(7deg) scale(.88);opacity:.8} }
+  .candle.out .flame { display:none; }
+  .instructions { max-width:650px; margin:0 auto 12px; }
+  .controls { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin:12px; }
+  #micStatus { font-size:.9rem; color:#986078; min-height:1.4em; }
+  .paper-scene { width:min(92vw,650px); height:360px; position:relative; margin:15px auto; perspective:1000px; }
+  .envelope { position:absolute; inset:65px 5% 20px; background:#f6b9cc; border-radius:12px; box-shadow:0 12px 25px #9b536333;
+    cursor:pointer; z-index:3; transition:transform .25s ease,filter .25s ease; }
+  .envelope:hover { transform:translateY(-4px); filter:drop-shadow(0 0 12px #ff8fb1aa); }
+  .envelope:before { content:""; position:absolute; inset:0; background:#f9cbd9; clip-path:polygon(0 0,50% 58%,100% 0); }
+  .envelope:after { content:"TAP TO OPEN 💌"; position:absolute; left:0; right:0; bottom:22px; color:#b65b7e;
+    font-weight:900; letter-spacing:1px; font-size:.9rem; }
+  .letter { position:absolute; left:8%; right:8%; bottom:22px; height:260px; padding:28px 22px; background:#fffdf7;
+    border-radius:7px; box-shadow:0 5px 18px #75405222; display:flex; align-items:center; justify-content:center;
+    transform:translateY(130px); opacity:0; visibility:hidden; z-index:1;
+    transition:transform 1.1s cubic-bezier(.2,.8,.2,1), opacity .35s ease, visibility 0s linear 1.1s; }
+  .letter.show { transform:translateY(-35px); opacity:1; visibility:visible; z-index:4;
+    transition:transform 1.1s cubic-bezier(.2,.8,.2,1), opacity .35s ease, visibility 0s; }
+  .letter p { font-family:Georgia,serif; font-size:clamp(1rem,3vw,1.28rem); }
+  .thanks { max-width:680px; }
+  #kissBtn { font-size:1.15rem; background:#e6538b; }
+  .arrow-note { font-weight:900; color:#c94378; margin:0 0 12px; font-size:1.1rem; }
+  .heart { position:fixed; pointer-events:none; z-index:10; animation:floatUp 2.5s ease-out forwards; }
+  @keyframes floatUp { to{transform:translateY(-100vh) rotate(25deg);opacity:0} }
+  .confetti { position:fixed; top:-15px; width:10px; height:14px; z-index:20; pointer-events:none; animation:fall linear forwards; }
+  @keyframes fall { to{transform:translateY(110vh) rotate(800deg)} }
+  .footer { margin-top:18px; font-size:.82rem; opacity:.65; }
+  @media(max-width:480px){ .paper-scene{height:390px}.letter{height:290px}.candle{height:65px} }
+</style>
+</head>
+<body>
+<section class="page active" id="page1">
+  <h1>HAPPYY BIRTHDAYY<br>MYY RURUU 💗</h1>
+  <p class="subtitle">just a little smth from ur hubby to u</p>
+  <button class="neon-next" onclick="goTo(2)">NEXT 💌</button>
+</section>
+
+<section class="page" id="page2">
+  <h1>UU WANNAA SEE WUTSS NEXTT???</h1>
+  <button onclick="goTo(3)">YAAHH</button>
+</section>
+
+<section class="page" id="page3">
+  <h1>okie zen click zis button</h1>
+  <p class="tiny">hehehe try catch it 💗</p>
+  <div class="run-zone" id="runZone"><button id="runBtn">CLICK MEEE</button></div>
+  <p class="tiny" id="runHint">it'll stop running after 10 seconds!</p>
+</section>
+
+<section class="page" id="page4">
+  <h1>MAKE A WISHHH 🎂</h1>
+  <p class="instructions">Drag all 15 candles onto the cake. Then allow microphone access and blow towards your device to put them all out in one go!</p>
+  <div class="cake-wrap" id="cakeWrap">
+    <!-- Replace "chocolate-cheesecake.png" with your cake image filename or image URL. -->
+    <img id="cakeImage" src="chocolate-cheesecake.png" alt="Chocolate cheesecake"
+      onerror="this.style.display='none';document.getElementById('cakePlaceholder').style.display='grid';">
+    <div class="cake-placeholder" id="cakePlaceholder" style="display:none">
+      <div><strong>YOUR CHOCOLATE CHEESECAKE GOES HERE 🍫</strong><br><span class="tiny">Replace chocolate-cheesecake.png with your image</span></div>
+    </div>
+  </div>
+  <div class="candles" id="candles"></div>
+  <div class="controls">
+    <button id="micBtn">ENABLE BLOWING 🎤</button>
+    <button id="blowBtn">BLOW OUT ALL CANDLES</button>
+  </div>
+  <div id="micStatus">Microphone is optional — you can use the button too.</div>
+  <button class="neon-next" id="cakeNext" style="display:none" onclick="goTo(5)">NEXT 💌</button>
+</section>
+
+<section class="page" id="page5">
+  <h1>A LITTLE LETTER FOR YOU 💗</h1>
+  <p class="tiny" id="envelopeHint">tap the envelope to open your letter</p>
+  <div class="paper-scene" id="paperScene">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open your letter"></div>
+    <div class="letter" id="letter">
+      <p>15th birthday and 15 whole years of life.. i hope ur lifes filled with more blessings even tho i only got to spend 3 of ur 15 years of life with u 💗</p>
+    </div>
+  </div>
+  <button class="neon-next" id="letterNext" style="display:none;margin-top:20px" onclick="goTo(6)">NEXT ✨</button>
+</section>
+
+
+<section class="page" id="page6">
+ <h1>OKAYYY RURUU, QUICK QUIZZZ 💗</h1>
+ <p class="instructions">10 tiny questions hehe. no pressure, just answer honestlyyy 😭💋</p>
+ <div class="quiz-card" id="quizCard">
+  <div class="quiz-progress" id="quizProgress">QUESTION 1 / 10</div>
+  <h2 id="quizQuestion">Who's more dramatic?</h2>
+  <div class="quiz-options" id="quizOptions"></div>
+  <p class="tiny" id="quizFeedback">choose oneee 👀</p>
+  <button class="neon-next" id="quizNext" style="display:none">NEXT QUESTION 💗</button>
+ </div>
+ <div id="quizDone" style="display:none">
+  <h2>U FINISHEDDD 😭💗</h2>
+  <p>hehehe i hope u smiled at least onceee. now one last thing...</p>
+  <button class="neon-next" onclick="goTo(7)">ONE LAST THING 💋</button>
+ </div>
+</section>
+
+<section class="page" id="page6">
+  <h1>AND ONE LAST THING...</h1>
+  <p class="thanks">Thank you for everything, my Ruruu. Thank you for being you, for all the smiles, the memories, and for making my life sweeter. I hope I get to celebrate so many more birthdays with you. I love youuu endlessly. 💗</p>
+  <div style="margin-top:28px">
+    <div class="arrow-note">⬇ CLICK ME FOR KISSIES HEHEHEHEHEHE ⬇</div>
+    <button id="kissBtn">click me sexy</button>
+  </div>
+  <p class="footer">made with all my love, from ur hubby 💋</p>
+</section>
+
+<script>
+const pages = [...document.querySelectorAll('.page')];
+function goTo(n) {
+  pages.forEach((p,i)=>p.classList.toggle('active',i===n-1));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(n===3) startRunner();
+}
+let runnerTimer, runnerStarted=false;
+const runBtn=document.getElementById('runBtn'), zone=document.getElementById('runZone');
+function moveRunButton() {
+  const maxX=Math.max(0,zone.clientWidth-runBtn.offsetWidth-18);
+  const maxY=Math.max(0,zone.clientHeight-runBtn.offsetHeight-18);
+  runBtn.style.transform='none';
+  runBtn.style.left=(9+Math.random()*maxX)+'px';
+  runBtn.style.top=(9+Math.random()*maxY)+'px';
+}
+function startRunner(){
+  if(runnerStarted)return; runnerStarted=true;
+  const end=Date.now()+10000;
+  const evade=()=>{if(Date.now()<end)moveRunButton();};
+  zone.addEventListener('pointermove',evade);
+  runBtn.addEventListener('pointerenter',evade);
+  const interval=setInterval(()=>{if(Date.now()>=end){clearInterval(interval);zone.removeEventListener('pointermove',evade);runBtn.removeEventListener('pointerenter',evade);runBtn.style.left='50%';runBtn.style.top='50%';runBtn.style.transform='translate(-50%,-50%)';document.getElementById('runHint').textContent='okayyy u caught it hehe 💗';}},100);
+}
+runBtn.addEventListener('click',()=>goTo(4));
+
+// Create exactly 15 candles that can be dragged with a mouse or finger.
+const candleArea=document.getElementById('candles');
+const cakeWrap=document.getElementById('cakeWrap');
+let placed=0, candlesOut=false, activeCandle=null, dragOffsetX=0, dragOffsetY=0;
+
+for(let i=0;i<15;i++){
+  const c=document.createElement('div');
+  c.className='candle';
+  c.dataset.num=i+1;
+  c.innerHTML='<span class="flame"></span>';
+  c.title='Drag me onto the cake!';
+  c.setAttribute('aria-label','Candle '+(i+1)+'. Drag onto the cake.');
+  c.addEventListener('pointerdown',startCandleDrag);
+  candleArea.appendChild(c);
+}
+
+function startCandleDrag(e){
+  if(candlesOut || e.button===2) return;
+  e.preventDefault();
+  activeCandle=e.currentTarget;
+  const rect=activeCandle.getBoundingClientRect();
+  dragOffsetX=e.clientX-rect.left;
+  dragOffsetY=e.clientY-rect.top;
+  activeCandle.classList.add('dragging');
+  activeCandle.style.left=(e.clientX-dragOffsetX)+'px';
+  activeCandle.style.top=(e.clientY-dragOffsetY)+'px';
+  document.addEventListener('pointermove',moveCandleDrag);
+  document.addEventListener('pointerup',finishCandleDrag,{once:true});
+  document.addEventListener('pointercancel',cancelCandleDrag,{once:true});
+}
+
+function moveCandleDrag(e){
+  if(!activeCandle) return;
+  activeCandle.style.left=(e.clientX-dragOffsetX)+'px';
+  activeCandle.style.top=(e.clientY-dragOffsetY)+'px';
+}
+
+function finishCandleDrag(e){
+  if(!activeCandle) return;
+  const c=activeCandle;
+  const rect=cakeWrap.getBoundingClientRect();
+  const overCake=e.clientX>=rect.left && e.clientX<=rect.right &&
+                 e.clientY>=rect.top && e.clientY<=rect.bottom;
+  c.classList.remove('dragging');
+  if(overCake){
+    const x=Math.max(0,Math.min(rect.width-c.offsetWidth,e.clientX-rect.left-dragOffsetX));
+    const y=Math.max(0,Math.min(rect.height-c.offsetHeight,e.clientY-rect.top-dragOffsetY));
+    c.classList.add('placed');
+    c.style.left=x+'px';
+    c.style.top=y+'px';
+    cakeWrap.appendChild(c);
+    placed++;
+  }else{
+    c.style.left='';
+    c.style.top='';
+    candleArea.appendChild(c);
+  }
+  activeCandle=null;
+  document.removeEventListener('pointermove',moveCandleDrag);
+  document.removeEventListener('pointercancel',cancelCandleDrag);
+}
+
+function cancelCandleDrag(){
+  if(!activeCandle) return;
+  const c=activeCandle;
+  c.classList.remove('dragging');
+  c.style.left='';
+  c.style.top='';
+  candleArea.appendChild(c);
+  activeCandle=null;
+  document.removeEventListener('pointermove',moveCandleDrag);
+  document.removeEventListener('pointerup',finishCandleDrag);
+}
+
+function blowOut(){
+  if(candlesOut)return;
+  candlesOut=true;
+  document.querySelectorAll('.candle').forEach(c=>c.classList.add('out'));
+  document.getElementById('micStatus').textContent='YOU DID ITTT!! HAPPY BIRTHDAY RURUUU!! 💗';
+  document.getElementById('cakeNext').style.display='inline-block';
+  confetti(180);
+  const msg=document.createElement('h2');msg.id='birthdayMsg';msg.textContent='HAAPPYYY BIRTHHDAYY MYY RURU.. MAKEE A WISHHH 😊💋';
+  document.getElementById('cakeWrap').after(msg);
+}
+document.getElementById('blowBtn').addEventListener('click',blowOut);
+
+// Microphone blow detection. Audio stays in the browser; no recording is uploaded.
+let audioContext, analyser, micStream, micActive=false, blowCooldown=0;
+document.getElementById('micBtn').addEventListener('click',async()=>{
+  const status=document.getElementById('micStatus');
+  try{
+    micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    audioContext=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioContext.state==='suspended') await audioContext.resume();
+    const source=audioContext.createMediaStreamSource(micStream);
+    analyser=audioContext.createAnalyser(); analyser.fftSize=1024; source.connect(analyser);
+    micActive=true; status.textContent='Listening... blow towards your microphone! 🎤';
+    document.getElementById('micBtn').textContent='MICROPHONE ON ✓';
+    const data=new Uint8Array(analyser.fftSize);
+    function listen(){
+      if(!micActive||candlesOut)return;
+      analyser.getByteTimeDomainData(data);
+      let sum=0; for(let i=0;i<data.length;i++){const v=(data[i]-128)/128;sum+=v*v;}
+      const rms=Math.sqrt(sum/data.length);
+      if(rms>0.19 && Date.now()-blowCooldown>900){blowCooldown=Date.now();blowOut();return;}
+      requestAnimationFrame(listen);
+    }
+    listen();
+  }catch(err){status.textContent='Mic permission was blocked or unavailable. Use the BLOW OUT button instead.';}
+});
+
+function openEnvelope(){
+  const envelope=document.getElementById('envelope');
+  if(!envelope) return;
+  if(envelope.dataset.opened==='yes') return;
+  envelope.dataset.opened='yes';
+  document.getElementById('letter').classList.add('show');
+  envelope.style.pointerEvents='none';
+  envelope.style.opacity='.35';
+  document.getElementById('envelopeHint').textContent='a little message, just for you 💗';
+  document.getElementById('letterNext').style.display='inline-block';
+}
+const envelope=document.getElementById('envelope');
+if(envelope){
+  envelope.addEventListener('click',openEnvelope);
+  envelope.addEventListener('keydown',e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnvelope();}
+  });
+}
+
+const coupleQuestions = [
+ {q:"Who's more dramatic when they're sleepy? 😭",a:["ME obviously","U obviously","BOTH OF US HELP"]},
+ {q:"Who says 'I'm not hungry' then steals food? 👀",a:["ME","YOUUU","we share hehe"]},
+ {q:"Who's more likely to start a random argument then laugh? 😭",a:["ME","YOU","both of us lol"]},
+ {q:"If we had a whole day together, what are we doing?",a:["FOOD DATEEE 🍟","movie + cuddles","just being silly together"]},
+ {q:"Who gives better hugs? be honest.",a:["ME DUHH","YOUUU 💗","can't chooseee"]},
+ {q:"Who's the bigger baby when they're sick?",a:["ME","YOU","both need looking after"]},
+ {q:"If I steal your hoodie, what are you doing?",a:["steal it back","let me keep it hehe","wear mine instead"]},
+ {q:"Who's more likely to fall asleep mid-conversation?",a:["ME 😭","YOUUU","both at the same time"]},
+ {q:"What's our couple superpower?",a:["making each other laugh","being cute together","annoying each other lovingly"]},
+ {q:"Last oneee... do u love me more than chocolate cake? 🍫",a:["YESSS OBVIOUSLY","maybeeee 😭","NEVER, CAKE FIRST"]}
+];
+let quizIndex=0;
+const quizAnswers=[];
+const quizQuestion=document.getElementById('quizQuestion');
+const quizOptions=document.getElementById('quizOptions');
+const quizProgress=document.getElementById('quizProgress');
+const quizFeedback=document.getElementById('quizFeedback');
+const quizNext=document.getElementById('quizNext');
+
+function renderQuizQuestion(){
+ const item=coupleQuestions[quizIndex];
+ quizProgress.textContent='QUESTION '+(quizIndex+1)+' / '+coupleQuestions.length;
+ quizQuestion.textContent=item.q;
+ quizOptions.innerHTML='';
+ quizFeedback.textContent='choose oneee 👀';
+ quizNext.style.display='none';
+ item.a.forEach((answer,index)=>{
+  const button=document.createElement('button');
+  button.className='quiz-option';
+  button.textContent=answer;
+  button.addEventListener('click',()=>{
+   if(quizAnswers[quizIndex]!==undefined)return;
+   quizAnswers[quizIndex]=answer;
+   button.classList.add('selected');
+   [...quizOptions.children].forEach(option=>option.disabled=true);
+   quizFeedback.textContent=['hehehe noteddd 💗','interesting answerrr 👀','HAHAHA okayyy 😭'][index%3];
+   quizNext.style.display='inline-block';
+  });
+  quizOptions.appendChild(button);
+ });
+}
+quizNext.addEventListener('click',()=>{
+ quizIndex++;
+ if(quizIndex<coupleQuestions.length){
+  renderQuizQuestion();
+ }else{
+  document.getElementById('quizCard').style.display='none';
+  document.getElementById('quizDone').style.display='block';
+ }
+});
+renderQuizQuestion();
+
+document.getElementById('kissBtn').addEventListener('click',()=>{
+  confetti(120);
+  for(let i=0;i<35;i++){
+    setTimeout(()=>{
+      const el=document.createElement('div');el.className='heart';el.textContent=['💋','😘','💗','💕','💖'][Math.floor(Math.random()*5)];
+      el.style.left=Math.random()*100+'vw';el.style.top=(55+Math.random()*40)+'vh';el.style.fontSize=(22+Math.random()*28)+'px';
+      document.body.appendChild(el);setTimeout(()=>el.remove(),2600);
+    },i*45);
+  }
+});
+function confetti(count){
+  const colors=['#ff6f9f','#ffd166','#9be7c4','#b9a0ff','#ff9f68','#ffffff'];
+  for(let i=0;i<count;i++){
+    const el=document.createElement('i');el.className='confetti';el.style.left=Math.random()*100+'vw';
+    el.style.background=colors[Math.floor(Math.random()*colors.length)];
+    el.style.animationDuration=(2.5+Math.random()*3.5)+'s';el.style.animationDelay=(Math.random()*.8)+'s';
+    el.style.transform='rotate('+Math.random()*360+'deg)';document.body.appendChild(el);
+    setTimeout(()=>el.remove(),7000);
+  }
+}
+</script>
+</body>
+</html>
