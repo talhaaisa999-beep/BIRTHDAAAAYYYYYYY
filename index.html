@@ -109,12 +109,7 @@
   <p class="instructions">Drag all 15 candles onto the cake. Then allow microphone access and blow towards your device to put them all out in one go!</p>
   <div class="cake-wrap" id="cakeWrap">
     <!-- Replace "chocolate-cheesecake.png" with your cake image filename or image URL. -->
-    <img id="cakeImage" src="chocolate-cheesecake.png" alt="Chocolate cheesecake"
-      onerror="this.style.display='none';document.getElementById('cakePlaceholder').style.display='grid';">
-    <div class="cake-placeholder" id="cakePlaceholder" style="display:none">
-      <div><strong>YOUR CHOCOLATE CHEESECAKE GOES HERE 🍫</strong><br><span class="tiny">Replace chocolate-cheesecake.png with your image</span></div>
-    </div>
-  </div>
+    <img id="cakeImage" src="download.png" alt="Chocolate cheesecake">
   <div class="candles" id="candles"></div>
   <div class="controls">
     <button id="micBtn">ENABLE BLOWING 🎤</button>
@@ -356,7 +351,7 @@ function renderQuizQuestion(){
    quizAnswers[quizIndex]=answer;
    button.classList.add('selected');
    [...quizOptions.children].forEach(option=>option.disabled=true);
-   quizFeedback.textContent=['hehehe noteddd 💗','interesting answerrr 👀','HAHAHA okayyy 😭'][index%3];
+   quizFeedback.textContent=['hehehe noteddd 💗','interesting answerrr 👀','Hmmm okieee 😭'][index%3];
    quizNext.style.display='inline-block';
   });
   quizOptions.appendChild(button);
